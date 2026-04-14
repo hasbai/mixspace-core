@@ -687,15 +687,9 @@ export class AiSummaryService implements OnModuleInit {
     }
 
     const aiConfig = await this.configService.get('ai')
-    const shouldGenerate =
-      aiConfig?.enableAutoGenerateSummary && aiConfig.enableSummary
 
-    if (shouldGenerate) {
+    if (aiConfig?.enableSummary) {
       return this.generateSummaryByOpenAI(articleId, lang)
-    }
-
-    if (!aiConfig.enableSummary || !aiConfig.enableAutoGenerateSummary) {
-      throw new BizException(ErrorCodeEnum.AINotEnabled)
     }
 
     return null
